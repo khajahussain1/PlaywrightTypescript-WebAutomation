@@ -1,0 +1,27 @@
+{
+  "name": "playwrightbdd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean":"rimraf reports screenshots",
+    "test": "cucumber-js",
+    "parallel": "cucumber-js --parallel 4",
+    "report": "ts-node src/utils/ReportUtil.ts"
+  },
+  "keywords": [],
+  "author": "Khaja Hussain",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "multiple-cucumber-html-reporter": "^4.7.1",
+    "rimraf": "^6.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+
+}
+
