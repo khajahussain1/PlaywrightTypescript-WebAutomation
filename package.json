@@ -1,10 +1,10 @@
 {
-  "name": "playwrightbdd",
+  "name": "PlaywrightTypescript-WebAutomation",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "clean":"rimraf reports screenshots",
+    "clean": "rimraf reports screenshots",
     "test": "cucumber-js",
     "parallel": "cucumber-js --parallel 4",
     "report": "ts-node src/utils/ReportUtil.ts"
@@ -16,12 +16,15 @@
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "multiple-cucumber-html-reporter": "^4.7.1",
     "rimraf": "^6.1.5",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "fs-extra": "^11.4.1",
+    "playwright": "^1.66.0"
   }
-
 }
-

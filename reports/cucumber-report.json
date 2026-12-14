@@ -1,0 +1,105 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "login-feature;login-successfully",
+        "keyword": "Scenario",
+        "line": 10,
+        "name": "Login successfully",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1229297959
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 281515582
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "User launches application",
+            "match": {
+              "location": "src/stepDefinitions/loginSteps.ts:11"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 169651833
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "User logs in with credentials",
+            "match": {
+              "location": "src/stepDefinitions/loginSteps.ts:18"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63003333
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "User click on login button",
+            "match": {
+              "location": "src/stepDefinitions/loginSteps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15906791
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 14,
+            "name": "User should be navigated to home page",
+            "match": {
+              "location": "src/stepDefinitions/loginSteps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47124833
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 15,
+            "name": "User adds product to cart",
+            "match": {
+              "location": "src/stepDefinitions/ProductSteps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 99917
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "login-feature",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Login Feature",
+    "tags": [],
+    "uri": "features/login.feature"
+  }
+]

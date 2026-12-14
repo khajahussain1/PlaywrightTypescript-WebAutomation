@@ -10,23 +10,23 @@ export class PlaywrightManager {
     const browserName = process.env.BROWSER || "chromium";
 
     switch(browserName) {
-
+        case "chrome":
+            this.browser =await chromium.launch({headless:false, args: ['--start-maximized']});
+        break;
+    
         case "firefox":
-            this.browser =await firefox.launch({headless:false
-            });
+            this.browser =await firefox.launch({headless:false});
         break;
 
         case "webkit":
-            this.browser = await webkit.launch({headless:false
-            });
+            this.browser = await webkit.launch({headless:false});
         break;
 
         default:
-            this.browser = await chromium.launch({headless:false
-            });
+            this.browser = await chromium.launch({headless:false});
     }
 
-    this.context = await this.browser.newContext();
+    this.context = await this.browser.newContext({ viewport: null });
     this.page = await this.context.newPage();
     return this.page;
 }
@@ -47,7 +47,7 @@ export class PlaywrightManager {
     static async closeBrowser() {
 
         if (this.browser) {
-            await this.browser.close();
+           // await this.browser.close();
         }
     }
 }

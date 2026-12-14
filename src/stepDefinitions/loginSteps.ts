@@ -8,80 +8,22 @@ import { HomePage } from "../pages/HomePage";
 let loginPage: LoginPage;
 let homePage: HomePage;
 
-Given('User launches application',
-async function(this: CustomWorld){
-    loginPage =new LoginPage( this.page);
+ Given('User launches application',
+  async function(this: CustomWorld){
+    loginPage =new LoginPage(this.page);
+    homePage =new HomePage(this.page);
+    await loginPage.launchApplication();
+    });
 
-await loginPage.launchApplication();
-
+When('User logs in with credentials', async function(this: CustomWorld){
+    await loginPage.enterCredentials();
 });
 
-// Given(
-//     "User launches application",
-//     async function (this: CustomWorld) {
-//         loginPage =new LoginPage(this.page);
-//         homePage = new HomePage(this.page);
-//         await loginPage.openSite();
-//     });
+Then('User click on login button', async function(this: CustomWorld){
+    await loginPage.clickLoginButton();
+ });
 
-When('User logs in',
-async function(
-this: CustomWorld
-){
 
-await loginPage.login(
-config.qa.username,
-config.qa.password
-);
-
-});
-
-// When(
-//     "User enters username {string}",
-//     async function (this: CustomWorld, username) {
-
-//         await loginPage.enterUsername(
-//             username
-//         );
-//     });
-
-// When(
-//     "User enters password {string}",
-//     async function (this: CustomWorld, password) {
-
-//         await loginPage.enterPassword(
-//             password
-//         );
-//     });
-
-// When(
-//     "User clicks login",
-//     async function (this: CustomWorld) {
-
-//         await loginPage.clickLogin();
-//     });
-
-// Then(
-//     "User should login successfully",
-//     async function (this: CustomWorld) {
-
-//         await expect(
-//             this.page
-//         ).toHaveURL(/inventory/);
-//     });
-
-Then(
-'User should be navigated to home page',
-async function(
-this: CustomWorld
-){
-
-homePage =
-new HomePage(
-this.page
-);
-
-await homePage
-.verifyHomePage();
-
-});
+Then('User should be navigated to home page', async function(this: CustomWorld){
+ await homePage.verifyHomePage();
+ });

@@ -1,27 +1,14 @@
-import { When }
-from "@cucumber/cucumber";
+import { When } from "@cucumber/cucumber";
+import { ProductPage } from "../pages/ProductPage";
+import { CustomWorld } from "../support/world";
 
-import { ProductPage }
-from "../pages/ProductPage";
+let productPage: ProductPage;
 
-import { CustomWorld }
-from "../support/world";
+When('User adds product to cart',async function(this: CustomWorld){
+productPage =new ProductPage(this.page);
 
-let productPage:
-ProductPage;
+await productPage.addBackpack();
 
-When(
-'User adds product to cart',
-async function(
-this: CustomWorld
-){
-
-productPage =
-new ProductPage(
-this.page
-);
-
-await productPage
-.addBackpack();
+await productPage.openCart();
 
 });

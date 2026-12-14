@@ -1,36 +1,33 @@
 import { Page } from '@playwright/test';
 import { config } from "../support/config";
+//import { BasePage } from "./BasePage";
+import { CommonActions } from '../utils/CommonActions';
+
 
 export class LoginPage {
 
-    constructor(private page: Page) { }
+   private usernameTxt = this.page.locator("#user-name");
+   private passwordTxt = this.page.locator("#password");
+   private loginBtn = this.page.locator("#login-button");
 
-    usernameTxt = "#user-name";
-    passwordTxt = "#password";
-    loginBtn = "#login-button";
+    constructor(private page: Page){}
 
     async launchApplication() {
         //await this.page.goto('https://www.saucedemo.com');
         await this.page.goto(config.qa.baseUrl);
     }
 
-async login(username:string,password:string){
+    async enterCredentials(){
+        let Username = config.qa.username;
+        let Password = config.qa.password;
+        await CommonActions.enterText(this.usernameTxt, Username);
+        await CommonActions.enterText(this.passwordTxt, Password);
+    }
 
-await this.page.fill(this.usernameTxt, username)
-
-await this.page.fill(this.passwordTxt,password);
-
-    // async enterUsername(username: string) {
-    //     await this.page.fill(this.usernameTxt, username);
-    // }
-
-    // async enterPassword(password: string) {
-    //     await this.page.fill(this.passwordTxt, password);
-    // }
-
-    // async clickLogin() {
-    //     await this.page.click(this.loginBtn);
-    // }
-await this.page.click(this.loginBtn);
+    async clickLoginButton() {
+        await CommonActions.clickButton(this.loginBtn);
+         
+    }
+   
 }
-}
+
